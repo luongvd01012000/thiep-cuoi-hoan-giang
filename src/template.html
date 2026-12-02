@@ -195,6 +195,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-of
 .banks{display:none;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;max-width:720px;margin:26px auto 0}
 .banks.on{display:grid}
 .bank h3{font-size:22px}
+.bank .qr{width:100%;max-width:300px;margin:4px auto 14px;border-radius:12px;box-shadow:0 0 0 1px var(--line),0 14px 30px -20px rgba(76,13,24,.5)}
 .bank .no{font:600 24px "Cormorant Garamond",serif;letter-spacing:.04em;color:var(--ink);margin:6px 0 2px;white-space:nowrap}
 .bank .btn{margin-top:12px;min-height:42px;font-size:14px}
 
@@ -465,8 +466,8 @@ const W={
   },
   schedule:[["07:00","Lễ vu quy tại nhà gái"],["08:00","Đón dâu"],["10:00","Lễ thành hôn tại nhà trai"],["10:30","Nghi thức & khai tiệc"],["12:00","Kết thúc tiệc"]],
   banks:[
-    {who:"Mừng cưới chú rể",bank:"TP Bank",no:"0618 0519 301",name:"HOANG VIET HOAN"},
-    {who:"Mừng cưới cô dâu",bank:"TP Bank",no:"0383 8043 201",name:"PHAM THI GIANG"}
+    {who:"Mừng cưới chú rể",bank:"TP Bank",no:"0618 0519 301",name:"HOANG VIET HOAN",qr:"qr-hoan.jpg"},
+    {who:"Mừng cưới cô dâu",bank:"TP Bank",no:"0383 8043 201",name:"PHAM THI GIANG",qr:"qr-giang.jpg"}
   ],
   music:"PEM0Vs8jf1w",
   sheetUrl:"https://script.google.com/macros/s/AKfycbxqaJxGikdKlf9luvh-QqdjjVzYBTExPGpAF3-F3AKRavj7rrmGI_qUoPTEPPOagENE/exec",
@@ -620,7 +621,7 @@ async function copy(text,note){try{await navigator.clipboard.writeText(text);not
 $("#copyBtn").onclick=()=>copy(msg,$("#copyNote"));
 
 /* Gift */
-$("#banks").innerHTML=W.banks.map((b,i)=>`<div class="card bank"><p class="kicker">${esc(b.who)}</p><h3>${esc(b.bank)}</h3><p class="no">${esc(b.no)}</p><p style="color:var(--muted)">${esc(b.name)}</p><button class="btn" type="button" data-copy="${i}">Sao chép số tài khoản</button><p class="note" id="bn${i}"></p></div>`).join("");
+$("#banks").innerHTML=W.banks.map((b,i)=>`<div class="card bank"><p class="kicker">${esc(b.who)}</p>${b.qr?`<img class="qr" src="img/${esc(b.qr)}" alt="Mã QR chuyển khoản ${esc(b.bank)} – ${esc(b.name)} – ${esc(b.no)}" loading="lazy">`:""}<h3>${esc(b.bank)}</h3><p class="no">${esc(b.no)}</p><p style="color:var(--muted)">${esc(b.name)}</p><button class="btn" type="button" data-copy="${i}">Sao chép số tài khoản</button><p class="note" id="bn${i}"></p></div>`).join("")+'<p class="note" style="grid-column:1/-1">Chụp màn hình hoặc nhấn giữ ảnh QR để lưu, rồi mở app ngân hàng và chọn quét mã.</p>';
 $("#gift").onclick=()=>{const o=$("#gift").getAttribute("aria-expanded")==="true";$("#gift").setAttribute("aria-expanded",String(!o));$("#banks").classList.toggle("on",!o)};
 $("#banks").addEventListener("click",e=>{const b=e.target.closest("[data-copy]");if(b){const i=+b.dataset.copy;copy(W.banks[i].no.replace(/\s/g,""),$("#bn"+i))}});
 }

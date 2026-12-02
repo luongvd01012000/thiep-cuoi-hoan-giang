@@ -2,8 +2,8 @@
 import os
 SIDE="trai"
 V={
- 'trai':dict(TITLE='Thiệp mời cưới Hoàn & Giang – Nhà trai',ENV_IMG='3W7A0304',HERO_IMG='3W7A0537',FOOT_IMG='3W7A0420'),
- 'gai':dict(TITLE='Thiệp mời cưới Giang & Hoàn – Nhà gái',ENV_IMG='3W7A0125',HERO_IMG='3W7A0061',FOOT_IMG='3W7A0364'),
+ 'trai':dict(TITLE='Thiệp mời cưới Việt Hoàn & Phạm Giang',ENV_IMG='3W7A0304',HERO_IMG='3W7A0537',FOOT_IMG='3W7A0420'),
+ 'gai':dict(TITLE='Thiệp mời cưới Phạm Giang & Việt Hoàn',ENV_IMG='3W7A0125',HERO_IMG='3W7A0061',FOOT_IMG='3W7A0364'),
 }[SIDE]
 root=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 s=open(os.path.join(root,'src','template.html'),encoding='utf-8').read()

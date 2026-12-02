@@ -85,7 +85,7 @@ h2{font:600 clamp(32px,6vw,46px)/1.05 "Cormorant Garamond",Georgia,serif;margin:
 .fam{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:720px;margin:0 auto}
 .fam div{padding:6px 4px}
 .fam h3{margin:0 0 8px;font:600 15px "Be Vietnam Pro",sans-serif;color:var(--gold)}
-.fam p{margin:0;font:500 19px/1.45 "Cormorant Garamond",serif}
+.fam p{margin:0;font:500 20px/1.45 "Cormorant Garamond",serif}
 .fam small{display:block;color:var(--muted);font-size:14px;margin-top:6px}
 .announce{max-width:640px;margin:34px auto 0;font:500 17px/1.6 "Be Vietnam Pro",sans-serif;color:var(--muted)}
 .couple{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:14px;max-width:760px;margin:26px auto 0}
@@ -215,8 +215,9 @@ nav a:hover{background:rgba(110,20,35,.08)}
 .rv{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s ease}
 .rv.in{opacity:1;transform:none}
 @media(max-width:600px){
-  .fam,.row{grid-template-columns:minmax(0,1fr)}
-  .fam{gap:22px}
+  .row{grid-template-columns:minmax(0,1fr)}
+  .fam{gap:10px}.fam p{font-size:18px}
+  .wed .datebar .side{min-width:0;font-size:13px}
   .feat{grid-template-columns:minmax(0,1fr);text-align:center}
   .grid{columns:2;column-gap:10px}.grid button{margin-bottom:10px}
   .foot{grid-template-columns:minmax(0,1fr)}.foot img{min-height:340px;max-height:460px}
@@ -224,8 +225,36 @@ nav a:hover{background:rgba(110,20,35,.08)}
   .couple .amp{font-size:34px}
   footer{padding-bottom:70px}
 }
-[data-side=gai] .fam>div:first-child{order:2}[data-side=gai] .couple .p:first-child{order:3}[data-side=gai] .couple .amp{order:2}
-.side-switch{margin:18px 0 0;font-size:14px;color:var(--muted)}.side-switch a{color:var(--wine)}
+.cv h1 span{display:block}.cv h1 em{display:block;font:400 .5em/1.1 "Great Vibes",cursive;color:var(--gold)}
+.cv .tm{margin:6px 0 0;font:italic 500 21px "Cormorant Garamond",serif;color:var(--ink)}
+.wed{max-width:560px;margin:40px auto 0;padding:28px 20px 24px;border-radius:180px 180px 12px 12px;background:#fbf7f0;box-shadow:0 0 0 1px var(--line)}
+.wed .hy{color:var(--wine);font-size:26px}
+.wed h3{margin:6px 0 2px;font:600 30px/1.1 "Cormorant Garamond",serif;color:var(--wine)}
+.invite{max-width:620px;margin:0 auto 8px;font:600 clamp(26px,5vw,36px)/1.2 "Cormorant Garamond",serif;color:#f7ead4;text-wrap:balance}
+.home{max-width:560px;margin:26px auto 22px;text-align:center;background:#fbf6ec;color:var(--ink);border-radius:14px;padding:30px 22px 26px;box-shadow:0 0 0 2px var(--gold),0 26px 50px -30px rgba(0,0,0,.6)}
+.home h3{margin:0;font:600 34px/1.1 "Cormorant Garamond",serif;color:var(--wine)}
+.home .ad{margin:8px auto 16px;max-width:420px;color:var(--muted);font-size:15px}
+.home .tm{margin:0;font:600 46px/1 "Cormorant Garamond",serif}
+.home .dt{margin:6px 0 0;font-size:15px;color:var(--muted)}
+.home .lu{margin:2px 0 18px;font:italic 500 17px "Cormorant Garamond",serif;color:var(--muted)}
+.gal{max-width:560px;margin:0 auto}
+.gal .view{position:relative}
+.gal .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:10px;background:#e6dac5}
+.gal .track::-webkit-scrollbar{display:none}
+.gal .track button{flex:0 0 100%;scroll-snap-align:center;border:0;padding:0;background:none;cursor:zoom-in}
+.gal .track img{width:100%;aspect-ratio:2/3;object-fit:contain}
+.gal .nv{position:absolute;top:50%;margin-top:-23px;width:46px;height:46px;border:0;border-radius:50%;background:rgba(251,247,240,.9);color:var(--wine);font-size:24px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.gal .pv{left:10px}.gal .nx{right:10px}
+.gal .ct{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);padding:4px 12px;border-radius:999px;background:rgba(46,28,24,.6);color:#fff;font-size:13px}
+.gal .thumbs{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 4px;scrollbar-width:thin}
+.gal .thumbs button{flex:0 0 64px;height:84px;padding:0;border:0;border-radius:6px;overflow:hidden;cursor:pointer;opacity:.55;transition:opacity .2s;box-shadow:0 0 0 1px var(--line)}
+.gal .thumbs button.on{opacity:1;box-shadow:0 0 0 2px var(--wine)}
+.gal .thumbs img{width:100%;height:100%;object-fit:cover}
+.quote{max-width:600px;margin:0 auto 28px;font:italic 500 clamp(20px,3.4vw,26px)/1.45 "Cormorant Garamond",serif;color:var(--wine);text-wrap:balance}
+#music{position:fixed;right:14px;bottom:76px;z-index:41;width:48px;height:48px;border:0;border-radius:50%;background:var(--wine);color:#f4e6cf;font-size:20px;cursor:pointer;box-shadow:0 8px 20px -6px rgba(76,13,24,.6);display:none}
+#music.show{display:block}#music.on{animation:spin 4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#yt{position:fixed;width:1px;height:1px;left:-10px;bottom:0;opacity:0;pointer-events:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -234,10 +263,9 @@ nav a:hover{background:rgba(110,20,35,.08)}
 <!-- Envelope cover -->
 <div id="cover" role="dialog" aria-label="Thiệp mời">
   <div class="cv">
-    <p class="tag" data-f="tag"></p>
-    <p class="to" data-f="inviteLine"></p>
-    <h1 data-f="pair"></h1>
-    <p class="d" data-f="dateDots"></p>
+    <h1 data-f="coverPair"></h1>
+    <p class="d" data-f="weddingDots"></p>
+    <p class="tm" id="guest">Thân mời bạn</p>
     <div class="env" id="env">
       <div class="inside"></div>
       <div class="letter"><img src="img/{{ENV_IMG}}_s.jpg" alt=""><p>Save the date</p></div>
@@ -257,10 +285,7 @@ nav a:hover{background:rgba(110,20,35,.08)}
     <div>
       <p class="kicker">Save the date</p>
       <div class="arch rv"><img src="img/{{HERO_IMG}}.jpg" alt="Ảnh cưới cô dâu chú rể"><div class="stamp hy">囍</div></div>
-      <p class="names"><span data-f="h.short"></span><em>&</em><span data-f="o.short"></span></p>
-      <div class="datebar"><span class="side" data-f="weekday"></span><span class="big" data-f="dateShort"></span><span class="side" data-f="mainTime"></span></div>
-      <p class="lunar" data-f="lunarText"></p>
-      <p class="scrollhint">Cuộn xuống ↓</p>
+      <p class="names"><span data-f="g.short"></span><em>&</em><span data-f="b.short"></span></p>
     </div>
     <div class="pol r rv"><img src="img/3W7A0548_s.jpg" alt="Chú rể khoác tay cô dâu"><span>forever</span></div>
   </div>
@@ -269,18 +294,24 @@ nav a:hover{background:rgba(110,20,35,.08)}
 <!-- Families -->
 <section class="band" id="thiep">
   <div class="wrap">
-    <p class="kicker">Thông tin lễ cưới</p>
-    <h2 data-f="famTitle"></h2>
+    <h2>Thông tin lễ cưới</h2>
     <div class="orn"><span class="hy">囍</span></div>
     <div class="fam rv">
-      <div><h3>Nhà trai</h3><p>Ông <span data-f="g.father"></span><br>Bà <span data-f="g.mother"></span></p><small data-f="g.addr"></small></div>
-      <div><h3>Nhà gái</h3><p>Ông <span data-f="b.father"></span><br>Bà <span data-f="b.mother"></span></p><small data-f="b.addr"></small></div>
+      <div><h3>Ông bà</h3><p data-f="g.father"></p><p data-f="g.mother"></p></div>
+      <div><h3>Ông bà</h3><p data-f="b.father"></p><p data-f="b.mother"></p></div>
     </div>
-    <p class="announce rv" data-f="announce"></p>
+    <p class="announce rv">Trân trọng thông báo lễ thành hôn của hai con chúng tôi</p>
     <div class="couple rv">
-      <div class="p"><img src="img/3W7A0627_s.jpg" alt="Chú rể"><b data-f="g.full"></b><span data-f="g.role"></span></div>
+      <div class="p"><img src="img/hoan.jpg" alt="Chú rể Hoàng Việt Hoàn" style="object-position:50% 20%"><b data-f="g.full"></b></div>
       <div class="amp">&</div>
-      <div class="p"><img src="img/3W7A0176_s.jpg" alt="Cô dâu" style="object-position:70% 30%"><b data-f="b.full"></b><span data-f="b.role"></span></div>
+      <div class="p"><img src="img/giang.jpg" alt="Cô dâu Phạm Thị Giang" style="object-position:50% 20%"><b data-f="b.full"></b></div>
+    </div>
+    <div class="wed rv">
+      <span class="hy">囍</span>
+      <p class="kicker" style="margin-top:6px">Lễ thành hôn tổ chức tại</p>
+      <h3 data-f="wed.place"></h3>
+      <div class="datebar"><span class="side">Vào lúc <span data-f="wed.time"></span></span><span class="big" data-f="wed.dateShort"></span><span class="side" data-f="wed.wd"></span></div>
+      <p class="lunar" data-f="wed.lu"></p>
     </div>
   </div>
 </section>
@@ -288,9 +319,16 @@ nav a:hover{background:rgba(110,20,35,.08)}
 <!-- Events -->
 <section class="band wineband" id="su-kien">
   <div class="wrap">
-    <p class="kicker">Rất hân hạnh được đón tiếp</p>
-    <h2>Lễ cưới & tiệc mừng</h2>
+    <p class="invite">Trân trọng kính mời tới dự bữa cơm thân mật, chung vui cùng gia đình chúng tôi tại</p>
     <div class="orn"><span class="hy">囍</span></div>
+    <article class="home rv">
+      <h3 data-f="home.place"></h3>
+      <p class="ad" data-f="home.addr"></p>
+      <p class="tm" data-f="home.time"></p>
+      <p class="dt"><span data-f="home.wd"></span>, <span data-f="home.dmy"></span></p>
+      <p class="lu" data-f="home.lu"></p>
+      <a class="btn" id="mapBtn" href="#" target="_blank" rel="noopener">Chỉ đường</a>
+    </article>
     <div class="events" id="events"></div>
   </div>
 </section>
@@ -310,41 +348,37 @@ nav a:hover{background:rgba(110,20,35,.08)}
 <!-- Album -->
 <section class="band" id="album" style="background:var(--paper2)">
   <div class="wrap">
-    <p class="kicker">Khoảnh khắc</p>
     <h2>Album ảnh cưới</h2>
     <div class="orn"><span>❦</span></div>
-    <div class="feat rv">
-      <img src="img/3W7A0249.jpg" alt="Cô dâu chú rể cầm bảng Save the date" data-i="3">
-      <div><blockquote>“Chúng mình đã chọn nhau — và giờ muốn có bạn ở đó, ngày chúng mình nói lời hẹn ước.”</blockquote><p data-f="pair"></p></div>
+    <p class="quote rv">“Hành trình đẹp nhất không phải là đi đến đâu, mà là có người đồng hành cùng mình qua từng năm tháng. Cảm ơn vì đã trở thành một phần thanh xuân và cả tương lai của nhau.”</p>
+    <div class="gal rv">
+      <div class="view">
+        <div class="track" id="gTrack" tabindex="0" aria-label="Album ảnh, vuốt để xem"></div>
+        <button class="nv pv" id="gPrev" type="button" aria-label="Ảnh trước">‹</button>
+        <button class="nv nx" id="gNext" type="button" aria-label="Ảnh sau">›</button>
+        <span class="ct" id="gCt"></span>
+      </div>
+      <div class="thumbs" id="gThumbs"></div>
     </div>
-    <div class="grid" id="grid"></div>
   </div>
 </section>
 
 <!-- Schedule -->
 <section class="band" id="lich-trinh">
   <div class="wrap">
-    <p class="kicker">Ngày trọng đại</p>
     <h2>Lịch trình ngày cưới</h2>
     <div class="orn"><span>✦</span></div>
     <ol class="sched rv" id="sched"></ol>
   </div>
 </section>
 
-<!-- Venue & dress code -->
+<!-- Dress code -->
 <section class="band" style="padding-top:0">
-  <div class="wrap two">
-    <div class="card rv">
-      <p class="kicker">Tiệc cưới tổ chức tại</p>
-      <h3 data-f="venue.name"></h3>
-      <p data-f="venue.addr" style="color:var(--muted)"></p>
-      <a class="btn" style="margin-top:14px" id="mapBtn" href="#" target="_blank" rel="noopener">Chỉ đường</a>
-    </div>
-    <div class="card rv">
+  <div class="wrap">
+    <div class="card rv" style="max-width:520px;margin:0 auto">
       <p class="kicker">Dress code</p>
-      <h3>Tông kem & đen</h3>
-      <div class="sw"><div><b style="background:#f3ead9"></b>Kem</div><div><b style="background:#d9c6a5"></b>Be</div><div><b style="background:#ffffff"></b>Trắng</div><div><b style="background:#1d1a1a"></b>Đen</div></div>
-      <p style="color:var(--muted);font-size:15px">Mời bạn chọn trang phục cùng tông với bộ ảnh của chúng mình để khung hình ngày cưới thêm trọn vẹn.</p>
+      <h3>Trang phục dự tiệc</h3>
+      <div class="sw"><div><b style="background:#f3ead9"></b>Kem</div><div><b style="background:#ffffff"></b>Trắng</div><div><b style="background:#1d1a1a"></b>Đen</div></div>
     </div>
   </div>
 </section>
@@ -370,7 +404,7 @@ nav a:hover{background:rgba(110,20,35,.08)}
     <div id="out" aria-live="polite">
       <p class="note" style="margin:0 0 10px;color:var(--wine2)">Chưa gửi được qua mạng. Bạn sao chép lời nhắn bên dưới gửi trực tiếp giúp cô dâu chú rể nhé.</p>
       <pre id="outTxt"></pre>
-      <div class="acts"><button class="btn" id="copyBtn" type="button">Sao chép lời nhắn</button><a class="btn ghost" id="smsBtn" href="#">Gửi tin nhắn SMS</a></div>
+      <div class="acts"><button class="btn" id="copyBtn" type="button">Sao chép lời nhắn</button></div>
       <p class="note" id="copyNote"></p>
     </div>
   </div>
@@ -405,10 +439,12 @@ nav a:hover{background:rgba(110,20,35,.08)}
     <img src="img/{{FOOT_IMG}}.jpg" alt="Cô dâu chú rể">
     <div class="t"><span class="hy" style="font-size:40px;color:var(--gold2)">囍</span><b data-f="pair"></b><p>Sự hiện diện của quý khách là niềm vinh hạnh của gia đình chúng tôi. Hẹn gặp bạn ngày <span data-f="dateDots"></span>!</p></div>
   </div>
-  <p class="draft">Bản nháp: tên, ngày giờ, địa điểm, số tài khoản trên trang đang là thông tin mẫu.</p>
+
 </footer>
 
-<nav id="nav" aria-label="Mục lục thiệp"><a href="#thiep">Thiệp</a><a href="#su-kien">Sự kiện</a><a href="#album">Album</a><a href="#xac-nhan">Xác nhận</a><a href="#luu-but">Lưu bút</a><a href="#qua">Mừng cưới</a></nav>
+<button id="music" type="button" aria-label="Bật nhạc nền" aria-pressed="false">♪</button>
+<div id="yt" aria-hidden="true"><div id="ytp"></div></div>
+<nav id="nav" aria-label="Mục lục thiệp"><a href="#thiep">Thiệp</a><a href="#su-kien">Sự kiện</a><a href="#album">Album</a><a href="#lich-trinh">Lịch trình</a><a href="#xac-nhan">Xác nhận</a><a href="#luu-but">Lưu bút</a><a href="#qua">Mừng cưới</a></nav>
 
 <div id="lb" aria-hidden="true"><div class="ct" id="lbC"></div><button class="x" id="lbX" aria-label="Đóng">✕</button><button class="nv pv" id="lbP" aria-label="Ảnh trước">‹</button><button class="nv nx" id="lbN" aria-label="Ảnh sau">›</button><div class="track" id="lbT"></div></div>
 
@@ -416,54 +452,25 @@ nav a:hover{background:rgba(110,20,35,.08)}
 {
 /* ======= THÔNG TIN THIỆP — sửa tại đây ======= */
 const W={
-  g:{short:"Hoàn",full:"Nguyễn Văn Hoàn",role:"Trưởng nam",father:"Nguyễn Văn Hùng",mother:"Lê Thị Hoa",addr:"Hà Nội"},
-  b:{short:"Giang",full:"Trần Thu Giang",role:"Thứ nữ",father:"Trần Văn Minh",mother:"Phạm Thị Lan",addr:"Hà Nội"},
+  g:{short:"Hoàn",cover:"Việt Hoàn",full:"Hoàng Việt Hoàn",father:"Hoàng Phú Đào",mother:"Trương Thị Huyên"},
+  b:{short:"Giang",cover:"Phạm Giang",full:"Phạm Thị Giang",father:"Phạm Xuân Đạt",mother:"Tạ Thị Dòng"},
+  weddingDate:"2026-12-20",
+  wedding:{name:"Lễ thành hôn",date:"2026-12-20",time:"10:00",place:"Tư gia nhà trai"},
+  extra:[{name:"Lễ vu quy",date:"2026-12-20",time:"07:00",place:"Tư gia nhà gái"}],
   sides:{
-    trai:{
-      label:"Nhà trai",host:"g",other:"b",
-      tag:"Thiệp mời cưới · Nhà trai",
-      inviteLine:"Gia đình nhà trai trân trọng kính mời bạn đến dự lễ thành hôn của",
-      famTitle:"Gia đình nhà trai trân trọng báo tin",
-      announce:"Lễ thành hôn của con trai chúng tôi",
-      events:[
-        {name:"Lễ thành hôn",date:"2027-01-10",time:"10:00",place:"Tư gia nhà trai",addr:"Hà Nội"},
-        {name:"Tiệc cưới nhà trai",date:"2027-01-10",time:"11:00",place:"Trung tâm tiệc cưới",addr:"Hà Nội",main:true}
-      ],
-      schedule:[
-        ["08:00","Đón dâu"],
-        ["10:00","Lễ thành hôn tại tư gia nhà trai"],
-        ["11:00","Đón khách tại tiệc"],
-        ["11:30","MC kể chuyện tình yêu · chú rể lên sân khấu · cô dâu vào lễ đường"],
-        ["11:45","Giới thiệu bố mẹ hai bên · trao nhẫn"],
-        ["12:00","Cắt bánh, rót cát"],
-        ["12:10","Nâng ly, khai tiệc"],
-        ["12:40","Cô dâu chú rể chúc rượu từng bàn"]
-      ],
-      phone:"0900000000",
-      bank:{who:"Mừng cưới chú rể",bank:"Vietcombank",no:"0000 000 000",name:"NGUYEN VAN HOAN"}
-    },
-    gai:{
-      label:"Nhà gái",host:"b",other:"g",
-      tag:"Thiệp mời cưới · Nhà gái",
-      inviteLine:"Gia đình nhà gái trân trọng kính mời bạn đến dự tiệc mừng lễ vu quy của",
-      famTitle:"Gia đình nhà gái trân trọng báo tin",
-      announce:"Lễ vu quy của con gái chúng tôi",
-      events:[
-        {name:"Tiệc cưới nhà gái",date:"2027-01-09",time:"17:00",place:"Tư gia nhà gái",addr:"Hà Nội",main:true},
-        {name:"Lễ vu quy",date:"2027-01-10",time:"08:00",place:"Tư gia nhà gái",addr:"Hà Nội"}
-      ],
-      schedule:[
-        ["16:30","Đón khách"],
-        ["17:00","Khai tiệc nhà gái"],
-        ["18:00","Cô dâu chú rể chúc rượu từng bàn"],
-        ["08:00","Sáng hôm sau: lễ vu quy, nhà trai đón dâu"]
-      ],
-      phone:"0900000000",
-      bank:{who:"Mừng cưới cô dâu",bank:"Techcombank",no:"0000 000 000",name:"TRAN THU GIANG"}
-    }
+    trai:{label:"Nhà trai",host:"g",other:"b",
+      home:{name:"Bữa cơm thân mật nhà trai",date:"2026-12-20",time:"10:30",place:"Tư gia nhà trai",addr:"Số 1 Giải Phóng, phường Nhị Chiểu, thành phố Hải Phòng",map:"https://maps.app.goo.gl/Z2ABF95pm47r7tte7"}},
+    gai:{label:"Nhà gái",host:"b",other:"g",
+      home:{name:"Bữa cơm thân mật nhà gái",date:"2026-12-19",time:"16:00",place:"Tư gia nhà gái",addr:"Xóm 4, thôn Vị Dương Đông, xã Bắc Thái Ninh, tỉnh Hưng Yên",map:"https://maps.app.goo.gl/xijncWXexHHyHBkH8"}}
   },
+  schedule:[["07:00","Lễ vu quy tại nhà gái"],["08:00","Đón dâu"],["10:00","Lễ thành hôn tại nhà trai"],["10:30","Nghi thức & khai tiệc"],["12:00","Kết thúc tiệc"]],
+  banks:[
+    {who:"Mừng cưới chú rể",bank:"TP Bank",no:"0618 0519 301",name:"HOANG VIET HOAN"},
+    {who:"Mừng cưới cô dâu",bank:"TP Bank",no:"0383 8043 201",name:"PHAM THI GIANG"}
+  ],
+  music:"PEM0Vs8jf1w",
   sheetUrl:"https://script.google.com/macros/s/AKfycbxqaJxGikdKlf9luvh-QqdjjVzYBTExPGpAF3-F3AKRavj7rrmGI_qUoPTEPPOagENE/exec",
-  photos:["3W7A0537","3W7A0548","3W7A0627","3W7A0249","3W7A0125","3W7A0304","3W7A0061","3W7A0176","3W7A0364","3W7A0420"]
+  photos:["3W7A0249","3W7A0537","3W7A0548","3W7A0627","3W7A0125","3W7A0304","3W7A0061","3W7A0176","3W7A0364","3W7A0420"]
 };
 /* ============================================= */
 
@@ -485,29 +492,30 @@ const WD=["Chủ nhật","Thứ hai","Thứ ba","Thứ tư","Thứ năm","Thứ 
 const SIDE=document.documentElement.dataset.side==="gai"?"gai":"trai";
 const S=W.sides[SIDE],H=W[S.host],O=W[S.other];
 const info=iso=>{const [y,m,d]=iso.split("-").map(Number),[l1,l2,l3]=lunar(d,m,y);return{y,m,d,wd:WD[new Date(y,m-1,d).getDay()],dmy:`${pad(d)}/${pad(m)}/${y}`,lu:`Tức ngày ${l1} tháng ${l2} năm ${CAN[(l3+6)%10]} ${CHI[(l3+8)%12]}`}};
-const main=S.events.find(e=>e.main)||S.events[0];
+const main=S.home;
 const MI=info(main.date),Y=MI.y,M=MI.m,D=MI.d;
+const WI=info(W.weddingDate),HI=info(S.home.date),EI=info(W.wedding.date);
 const F={
   pair:`${H.short} & ${O.short}`,
-  h:H,o:O,
-  tag:S.tag,inviteLine:S.inviteLine,famTitle:S.famTitle,announce:S.announce,
+  coverPair:`${H.cover} & ${O.cover}`,
+  weddingDots:`${pad(WI.d)}.${pad(WI.m)}.${WI.y}`,
   dateDots:`${pad(D)} . ${pad(M)} . ${Y}`,
   dateShort:`${pad(D)}.${pad(M)}.${Y}`,
-  weekday:MI.wd,
-  mainTime:main.time,
-  lunarText:MI.lu,
-  venue:{name:main.place,addr:main.addr}
+  wed:{place:W.wedding.place,time:W.wedding.time,dateShort:`${pad(EI.d)}.${pad(EI.m)}.${EI.y}`,wd:EI.wd,lu:EI.lu},
+  home:{place:S.home.place,addr:S.home.addr,time:S.home.time,wd:HI.wd,dmy:HI.dmy,lu:HI.lu}
 };
 const get=p=>p.split(".").reduce((o,k)=>o&&o[k],{...W,...F});
 $$("[data-f]").forEach(el=>{const v=get(el.dataset.f);if(v!=null)el.textContent=v});
+$(".cv h1").innerHTML=`<span>${esc(H.cover)}</span><em>&amp;</em><span>${esc(O.cover)}</span>`;
+try{const q=new URLSearchParams(location.search),gn=(q.get("khach")||q.get("to")||"").trim().slice(0,60);if(gn)$("#guest").textContent="Thân mời "+gn}catch(e){}
 
 
 /* Events */
-$("#events").innerHTML=S.events.map(e=>{const I=info(e.date);return `<article class="ev rv${e.main?" main":""}"><span class="hy">囍</span><h3>${esc(e.name)}</h3><p class="tm">${esc(e.time)}</p><p class="dt">${esc(I.wd)}, ${I.dmy}</p><p class="lu">${esc(I.lu)}</p><p class="pl">${esc(e.place)}</p><p class="ad">${esc(e.addr)}</p><a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.place+", "+e.addr)}" target="_blank" rel="noopener">Xem bản đồ</a></article>`}).join("");
-$("#mapBtn").href=`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(main.place+", "+main.addr)}`;
+$("#events").innerHTML=W.extra.map(e=>{const I=info(e.date);return `<article class="ev rv"><span class="hy">囍</span><h3>${esc(e.name)}</h3><p class="tm">${esc(e.time)}</p><p class="dt">${esc(I.wd)}, ${I.dmy}</p><p class="lu">${esc(I.lu)}</p><p class="pl">${esc(e.place)}</p></article>`}).join("");
+$("#mapBtn").href=S.home.map;
 
 /* Schedule */
-$("#sched").innerHTML=S.schedule.map(([t,s])=>`<li><time>${esc(t)}</time><i></i><span>${esc(s)}</span></li>`).join("");
+$("#sched").innerHTML=W.schedule.map(([t,s])=>`<li><time>${esc(t)}</time><i></i><span>${esc(s)}</span></li>`).join("");
 
 /* Calendar */
 $("#calT").textContent=`Tháng ${M} / ${Y}`;
@@ -529,7 +537,17 @@ const z=t=>{const x=new Date(t);return x.getUTCFullYear()+pad(x.getUTCMonth()+1)
 $("#gcal").href="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent("Đám cưới "+F.pair)+"&dates="+z(target)+"/"+z(target+3*3600e3)+"&location="+encodeURIComponent(main.place+", "+main.addr)+"&details="+encodeURIComponent("Thiệp cưới "+F.pair);
 
 /* Album + lightbox */
-$("#grid").innerHTML=W.photos.map((p,i)=>`<button type="button" data-i="${i}" class="rv" aria-label="Xem ảnh ${i+1}"><img src="img/${esc(p)}_s.jpg" alt="Ảnh cưới ${i+1}" loading="lazy"></button>`).join("");
+const gT=$("#gTrack"),gTh=$("#gThumbs"),N=W.photos.length;
+gT.innerHTML=W.photos.map((p,i)=>`<button type="button" data-i="${i}" aria-label="Phóng to ảnh ${i+1}"><img src="img/${esc(p)}.jpg" alt="Ảnh cưới ${i+1}" ${i>1?'loading="lazy"':""}></button>`).join("");
+gTh.innerHTML=W.photos.map((p,i)=>`<button type="button" data-g="${i}" aria-label="Ảnh ${i+1}"><img src="img/${esc(p)}_s.jpg" alt="" loading="lazy"></button>`).join("");
+let gi=0;
+const gSet=i=>{gi=i;$("#gCt").textContent=`${i+1} / ${N}`;[...gTh.children].forEach((b,k)=>b.classList.toggle("on",k===i));const t=gTh.children[i];gTh.scrollTo({left:t.offsetLeft-gTh.clientWidth/2+t.clientWidth/2,behavior:"smooth"})};
+const gGo=i=>{i=(i+N)%N;gT.scrollTo({left:i*gT.clientWidth,behavior:"smooth"});gSet(i)};
+gT.addEventListener("scroll",()=>{const i=Math.round(gT.scrollLeft/gT.clientWidth);if(i!==gi&&i>=0&&i<N)gSet(i)},{passive:true});
+$("#gPrev").onclick=()=>gGo(gi-1);$("#gNext").onclick=()=>gGo(gi+1);
+gTh.addEventListener("click",e=>{const b=e.target.closest("[data-g]");if(b)gGo(+b.dataset.g)});
+gT.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"){e.preventDefault();gGo(gi-1)}if(e.key==="ArrowRight"){e.preventDefault();gGo(gi+1)}});
+gSet(0);
 const lb=$("#lb"),lbT=$("#lbT");
 lbT.innerHTML=W.photos.map((p,i)=>`<figure><img src="img/${esc(p)}.jpg" alt="Ảnh cưới ${i+1}" loading="lazy"></figure>`).join("");
 let cur=0;
@@ -541,9 +559,19 @@ $("#lbX").onclick=closeLb;$("#lbP").onclick=()=>go(cur-1);$("#lbN").onclick=()=>
 lbT.addEventListener("scroll",()=>{const i=Math.round(lbT.scrollLeft/lbT.clientWidth);if(i!==cur&&i>=0&&i<W.photos.length){cur=i;$("#lbC").textContent=`${i+1} / ${W.photos.length}`}},{passive:true});
 document.addEventListener("keydown",e=>{if(!lb.classList.contains("on"))return;if(e.key==="Escape")closeLb();if(e.key==="ArrowLeft")go(cur-1);if(e.key==="ArrowRight")go(cur+1)});
 
+/* Music (YouTube) */
+const mBtn=$("#music");let yt=null,ytReady=false,wantPlay=false;
+function ytPlay(){if(ytReady){try{yt.playVideo()}catch(e){}}else wantPlay=true}
+window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player("ytp",{width:1,height:1,videoId:W.music,playerVars:{autoplay:0,controls:0,loop:1,playlist:W.music,playsinline:1},events:{
+  onReady:()=>{ytReady=true;mBtn.classList.add("show");if(wantPlay)ytPlay()},
+  onStateChange:e=>{const on=e.data===1;mBtn.classList.toggle("on",on);mBtn.setAttribute("aria-pressed",String(on));mBtn.setAttribute("aria-label",on?"Tắt nhạc nền":"Bật nhạc nền")},
+  onError:()=>{mBtn.classList.remove("show")}}})};
+if(W.music){const sc=document.createElement("script");sc.src="https://www.youtube.com/iframe_api";document.head.appendChild(sc)}
+mBtn.onclick=()=>{if(!ytReady)return;yt.getPlayerState()===1?yt.pauseVideo():yt.playVideo()};
+
 /* Envelope open */
 const cover=$("#cover"),env=$("#env"),nav=$("#nav");
-function openCard(){if(env.classList.contains("open"))return;env.classList.add("open");setTimeout(()=>{cover.classList.add("gone");document.body.classList.remove("locked");nav.classList.add("on")},1500)}
+function openCard(){if(env.classList.contains("open"))return;env.classList.add("open");ytPlay();setTimeout(()=>{cover.classList.add("gone");document.body.classList.remove("locked");nav.classList.add("on")},1500)}
 $("#seal").onclick=openCard;$("#openBtn").onclick=openCard;
 if(location.hash&&location.hash.length>1){cover.classList.add("gone");document.body.classList.remove("locked");nav.classList.add("on")}
 
@@ -584,8 +612,7 @@ $("#rsvp").addEventListener("submit",async e=>{
   }else{
     $("#ok").classList.remove("on");
     $("#outTxt").textContent=msg;
-    $("#smsBtn").href=`sms:${S.phone}?&body=${encodeURIComponent(msg)}`;
-    $("#copyNote").textContent=`Sao chép rồi gửi qua Zalo/Messenger, hoặc nhắn tới số ${S.phone}.`;
+    $("#copyNote").textContent="Sao chép rồi gửi qua Zalo/Messenger cho cô dâu chú rể nhé.";
     $("#out").classList.add("on");$("#out").scrollIntoView({behavior:"smooth",block:"nearest"});
   }
 });
@@ -593,9 +620,9 @@ async function copy(text,note){try{await navigator.clipboard.writeText(text);not
 $("#copyBtn").onclick=()=>copy(msg,$("#copyNote"));
 
 /* Gift */
-$("#banks").innerHTML=[S.bank].map((b,i)=>`<div class="card bank"><p class="kicker">${esc(b.who)}</p><h3>${esc(b.bank)}</h3><p class="no">${esc(b.no)}</p><p style="color:var(--muted)">${esc(b.name)}</p><button class="btn" type="button" data-copy="${i}">Sao chép số tài khoản</button><p class="note" id="bn${i}"></p></div>`).join("");
+$("#banks").innerHTML=W.banks.map((b,i)=>`<div class="card bank"><p class="kicker">${esc(b.who)}</p><h3>${esc(b.bank)}</h3><p class="no">${esc(b.no)}</p><p style="color:var(--muted)">${esc(b.name)}</p><button class="btn" type="button" data-copy="${i}">Sao chép số tài khoản</button><p class="note" id="bn${i}"></p></div>`).join("");
 $("#gift").onclick=()=>{const o=$("#gift").getAttribute("aria-expanded")==="true";$("#gift").setAttribute("aria-expanded",String(!o));$("#banks").classList.toggle("on",!o)};
-$("#banks").addEventListener("click",e=>{const b=e.target.closest("[data-copy]");if(b){const i=+b.dataset.copy;copy(S.bank.no.replace(/\s/g,""),$("#bn"+i))}});
+$("#banks").addEventListener("click",e=>{const b=e.target.closest("[data-copy]");if(b){const i=+b.dataset.copy;copy(W.banks[i].no.replace(/\s/g,""),$("#bn"+i))}});
 }
 </script>
 </body>

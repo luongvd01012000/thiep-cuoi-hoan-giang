@@ -175,6 +175,14 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-of
 #out pre{white-space:pre-wrap;font:15px/1.6 "Be Vietnam Pro",sans-serif;margin:0 0 14px;color:var(--ink)}
 #out .acts{display:flex;flex-wrap:wrap;gap:10px}
 .note{font-size:14px;color:var(--muted);margin:12px 0 0}
+#ok{display:none;max-width:520px;margin:18px auto 0;padding:24px 20px;border-radius:12px;background:#fbf7f0;box-shadow:0 0 0 1px var(--gold2);text-align:center}
+#ok.on{display:block}#ok b{display:block;font:400 34px/1.1 "Great Vibes",cursive;color:var(--wine);margin-bottom:6px}#ok p{margin:0;color:var(--muted)}
+.wishes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px;text-align:left;margin-top:8px}
+.wish{background:#fbf7f0;border-radius:12px;padding:18px 18px 14px;box-shadow:0 0 0 1px var(--line);position:relative}
+.wish::before{content:"“";position:absolute;top:-6px;right:14px;font:600 54px/1 "Cormorant Garamond",serif;color:var(--gold2)}
+.wish p{margin:0 0 10px;font:italic 500 18px/1.45 "Cormorant Garamond",serif;color:var(--ink);overflow-wrap:anywhere}
+.wish small{color:var(--muted);font-size:13px}.wish small b{color:var(--wine);font-weight:600}
+.wempty{color:var(--muted);grid-column:1/-1;text-align:center}
 
 /* ---------- Gift ---------- */
 .giftbox{width:150px;height:150px;margin:6px auto 0;position:relative;cursor:pointer;border:0;background:none;padding:0}
@@ -355,14 +363,26 @@ nav a:hover{background:rgba(110,20,35,.08)}
       </div>
       <label for="rNum">Số người đi cùng<select id="rNum"><option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option></select></label>
       <label for="rMsg">Lời chúc gửi cô dâu chú rể<textarea id="rMsg" placeholder="Viết đôi lời chúc phúc…"></textarea></label>
-      <button class="btn" type="submit">Tạo lời nhắn xác nhận</button>
+      <button class="btn" type="submit" id="rBtn">Gửi xác nhận</button>
       <p class="note" id="rErr" role="alert" style="color:var(--wine2)"></p>
     </form>
+    <div id="ok" role="status"><b>Cảm ơn bạn!</b><p id="okTxt"></p></div>
     <div id="out" aria-live="polite">
+      <p class="note" style="margin:0 0 10px;color:var(--wine2)">Chưa gửi được qua mạng. Bạn sao chép lời nhắn bên dưới gửi trực tiếp giúp cô dâu chú rể nhé.</p>
       <pre id="outTxt"></pre>
       <div class="acts"><button class="btn" id="copyBtn" type="button">Sao chép lời nhắn</button><a class="btn ghost" id="smsBtn" href="#">Gửi tin nhắn SMS</a></div>
       <p class="note" id="copyNote"></p>
     </div>
+  </div>
+</section>
+
+<!-- Guestbook -->
+<section class="band" id="luu-but">
+  <div class="wrap">
+    <p class="kicker">Sổ lưu bút</p>
+    <h2>Lời chúc gửi đến chúng mình</h2>
+    <div class="orn"><span>❦</span></div>
+    <div class="wishes" id="wishes" aria-live="polite"><p class="wempty">Đang tải lời chúc…</p></div>
   </div>
 </section>
 
@@ -388,7 +408,7 @@ nav a:hover{background:rgba(110,20,35,.08)}
   <p class="draft">Bản nháp: tên, ngày giờ, địa điểm, số tài khoản trên trang đang là thông tin mẫu.</p>
 </footer>
 
-<nav id="nav" aria-label="Mục lục thiệp"><a href="#thiep">Thiệp</a><a href="#su-kien">Sự kiện</a><a href="#album">Album</a><a href="#xac-nhan">Xác nhận</a><a href="#qua">Mừng cưới</a></nav>
+<nav id="nav" aria-label="Mục lục thiệp"><a href="#thiep">Thiệp</a><a href="#su-kien">Sự kiện</a><a href="#album">Album</a><a href="#xac-nhan">Xác nhận</a><a href="#luu-but">Lưu bút</a><a href="#qua">Mừng cưới</a></nav>
 
 <div id="lb" aria-hidden="true"><div class="ct" id="lbC"></div><button class="x" id="lbX" aria-label="Đóng">✕</button><button class="nv pv" id="lbP" aria-label="Ảnh trước">‹</button><button class="nv nx" id="lbN" aria-label="Ảnh sau">›</button><div class="track" id="lbT"></div></div>
 
@@ -442,6 +462,7 @@ const W={
       bank:{who:"Mừng cưới cô dâu",bank:"Techcombank",no:"0000 000 000",name:"TRAN THU GIANG"}
     }
   },
+  sheetUrl:"https://script.google.com/macros/s/AKfycbxqaJxGikdKlf9luvh-QqdjjVzYBTExPGpAF3-F3AKRavj7rrmGI_qUoPTEPPOagENE/exec",
   photos:["3W7A0537","3W7A0548","3W7A0627","3W7A0249","3W7A0125","3W7A0304","3W7A0061","3W7A0176","3W7A0364","3W7A0420"]
 };
 /* ============================================= */
@@ -534,17 +555,39 @@ $$(".rv").forEach(el=>io.observe(el));
 const draftKey="rsvp-hoan-giang-"+SIDE;
 try{const s=JSON.parse(localStorage.getItem(draftKey)||"null");if(s){$("#rName").value=s.n||"";$("#rMsg").value=s.m||""}}catch(e){}
 let msg="";
-$("#rsvp").addEventListener("submit",e=>{
+const fmtT=t=>{const d=new Date(t);return isNaN(d)?"":`${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()}`};
+const wishCard=w=>`<article class="wish"><p>${esc(w.msg)}</p><small><b>${esc(w.name)}</b>${w.time?" · "+esc(fmtT(w.time)):""}</small></article>`;
+let wishList=[];
+function renderWishes(){$("#wishes").innerHTML=wishList.length?wishList.map(wishCard).join(""):'<p class="wempty">Chưa có lời chúc nào — hãy là người đầu tiên nhé!</p>'}
+fetch(W.sheetUrl+"?side="+SIDE).then(r=>r.json()).then(d=>{wishList=Array.isArray(d)?d.filter(w=>w&&w.msg):[];renderWishes()}).catch(()=>{$("#wishes").innerHTML='<p class="wempty">Chưa tải được lời chúc, bạn thử tải lại trang nhé.</p>'});
+$("#rsvp").addEventListener("submit",async e=>{
   e.preventDefault();
-  const n=$("#rName").value.trim(),yes=$("#go1").checked,m=$("#rMsg").value.trim();
+  const n=$("#rName").value.trim(),yes=$("#go1").checked,m=$("#rMsg").value.trim(),num=yes?$("#rNum").value:"0";
   if(!n){$("#rErr").textContent="Bạn cho cô dâu chú rể biết tên nhé.";$("#rName").focus();return}
   $("#rErr").textContent="";
-  msg=`Gửi ${F.pair} (${S.label}) 💌\nMình là ${n}.\n`+(yes?`Mình sẽ đến dự, đi ${$("#rNum").value} người.`:`Rất tiếc mình không đến dự được.`)+(m?`\nLời chúc: ${m}`:"");
-  $("#outTxt").textContent=msg;
-  $("#smsBtn").href=`sms:${S.phone}?&body=${encodeURIComponent(msg)}`;
-  $("#copyNote").textContent=`Sao chép rồi gửi qua Zalo/Messenger, hoặc nhắn tới số ${S.phone}.`;
-  $("#out").classList.add("on");$("#out").scrollIntoView({behavior:"smooth",block:"nearest"});
+  msg=`Gửi ${F.pair} (${S.label}) 💌\nMình là ${n}.\n`+(yes?`Mình sẽ đến dự, đi ${num} người.`:`Rất tiếc mình không đến dự được.`)+(m?`\nLời chúc: ${m}`:"");
   try{localStorage.setItem(draftKey,JSON.stringify({n,m}))}catch(e){}
+  const btn=$("#rBtn");btn.disabled=true;btn.textContent="Đang gửi…";
+  let sent=false;
+  try{
+    const r=await fetch(W.sheetUrl,{method:"POST",body:new URLSearchParams({side:SIDE,name:n,go:yes?"yes":"no",num,msg:m})});
+    const j=await r.json();sent=!!(j&&j.ok);
+  }catch(err){sent=false}
+  btn.disabled=false;btn.textContent="Gửi xác nhận";
+  if(sent){
+    $("#out").classList.remove("on");
+    $("#okTxt").textContent=yes?`${S.label} đã nhận xác nhận của ${n} (${num} người). Hẹn gặp bạn ngày ${F.dateShort}!`:`${S.label} đã nhận lời nhắn của ${n}. Cảm ơn bạn đã gửi lời chúc!`;
+    $("#ok").classList.add("on");$("#rsvp").reset();$("#go1").checked=true;
+    try{localStorage.removeItem(draftKey)}catch(e){}
+    if(m){wishList.unshift({name:n,msg:m,time:new Date().toISOString()});renderWishes()}
+    $("#ok").scrollIntoView({behavior:"smooth",block:"nearest"});
+  }else{
+    $("#ok").classList.remove("on");
+    $("#outTxt").textContent=msg;
+    $("#smsBtn").href=`sms:${S.phone}?&body=${encodeURIComponent(msg)}`;
+    $("#copyNote").textContent=`Sao chép rồi gửi qua Zalo/Messenger, hoặc nhắn tới số ${S.phone}.`;
+    $("#out").classList.add("on");$("#out").scrollIntoView({behavior:"smooth",block:"nearest"});
+  }
 });
 async function copy(text,note){try{await navigator.clipboard.writeText(text);note.textContent="Đã sao chép ✓ — dán vào tin nhắn để gửi nhé."}catch(e){note.textContent="Trình duyệt không cho sao chép tự động — bạn bôi đen đoạn trên để sao chép nhé."}}
 $("#copyBtn").onclick=()=>copy(msg,$("#copyNote"));

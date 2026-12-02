@@ -232,7 +232,7 @@ nav a:hover{background:rgba(110,20,35,.08)}
     <p class="d" data-f="dateDots"></p>
     <div class="env" id="env">
       <div class="inside"></div>
-      <div class="letter"><img src="../img/{{ENV_IMG}}_s.jpg" alt=""><p>Save the date</p></div>
+      <div class="letter"><img src="img/{{ENV_IMG}}_s.jpg" alt=""><p>Save the date</p></div>
       <div class="pocket"></div>
       <div class="flap"></div>
       <button class="seal hy" id="seal" aria-label="Mở thiệp">囍</button>
@@ -245,16 +245,16 @@ nav a:hover{background:rgba(110,20,35,.08)}
 <!-- Hero -->
 <section class="hero" id="top">
   <div class="stage">
-    <div class="pol l rv"><img src="../img/3W7A0125_s.jpg" alt="Cô dâu chú rể nâng ly"><span>cheers!</span></div>
+    <div class="pol l rv"><img src="img/3W7A0125_s.jpg" alt="Cô dâu chú rể nâng ly"><span>cheers!</span></div>
     <div>
       <p class="kicker">Save the date</p>
-      <div class="arch rv"><img src="../img/{{HERO_IMG}}.jpg" alt="Ảnh cưới cô dâu chú rể"><div class="stamp hy">囍</div></div>
+      <div class="arch rv"><img src="img/{{HERO_IMG}}.jpg" alt="Ảnh cưới cô dâu chú rể"><div class="stamp hy">囍</div></div>
       <p class="names"><span data-f="h.short"></span><em>&</em><span data-f="o.short"></span></p>
       <div class="datebar"><span class="side" data-f="weekday"></span><span class="big" data-f="dateShort"></span><span class="side" data-f="mainTime"></span></div>
       <p class="lunar" data-f="lunarText"></p>
       <p class="scrollhint">Cuộn xuống ↓</p>
     </div>
-    <div class="pol r rv"><img src="../img/3W7A0548_s.jpg" alt="Chú rể khoác tay cô dâu"><span>forever</span></div>
+    <div class="pol r rv"><img src="img/3W7A0548_s.jpg" alt="Chú rể khoác tay cô dâu"><span>forever</span></div>
   </div>
 </section>
 
@@ -270,9 +270,9 @@ nav a:hover{background:rgba(110,20,35,.08)}
     </div>
     <p class="announce rv" data-f="announce"></p>
     <div class="couple rv">
-      <div class="p"><img src="../img/3W7A0627_s.jpg" alt="Chú rể"><b data-f="g.full"></b><span data-f="g.role"></span></div>
+      <div class="p"><img src="img/3W7A0627_s.jpg" alt="Chú rể"><b data-f="g.full"></b><span data-f="g.role"></span></div>
       <div class="amp">&</div>
-      <div class="p"><img src="../img/3W7A0176_s.jpg" alt="Cô dâu" style="object-position:70% 30%"><b data-f="b.full"></b><span data-f="b.role"></span></div>
+      <div class="p"><img src="img/3W7A0176_s.jpg" alt="Cô dâu" style="object-position:70% 30%"><b data-f="b.full"></b><span data-f="b.role"></span></div>
     </div>
   </div>
 </section>
@@ -306,7 +306,7 @@ nav a:hover{background:rgba(110,20,35,.08)}
     <h2>Album ảnh cưới</h2>
     <div class="orn"><span>❦</span></div>
     <div class="feat rv">
-      <img src="../img/3W7A0249.jpg" alt="Cô dâu chú rể cầm bảng Save the date" data-i="3">
+      <img src="img/3W7A0249.jpg" alt="Cô dâu chú rể cầm bảng Save the date" data-i="3">
       <div><blockquote>“Chúng mình đã chọn nhau — và giờ muốn có bạn ở đó, ngày chúng mình nói lời hẹn ước.”</blockquote><p data-f="pair"></p></div>
     </div>
     <div class="grid" id="grid"></div>
@@ -382,10 +382,10 @@ nav a:hover{background:rgba(110,20,35,.08)}
 
 <footer>
   <div class="foot">
-    <img src="../img/{{FOOT_IMG}}.jpg" alt="Cô dâu chú rể">
+    <img src="img/{{FOOT_IMG}}.jpg" alt="Cô dâu chú rể">
     <div class="t"><span class="hy" style="font-size:40px;color:var(--gold2)">囍</span><b data-f="pair"></b><p>Sự hiện diện của quý khách là niềm vinh hạnh của gia đình chúng tôi. Hẹn gặp bạn ngày <span data-f="dateDots"></span>!</p></div>
   </div>
-  <p class="draft"><span data-f="otherLink"></span> Bản nháp: tên, ngày giờ, địa điểm, số tài khoản trên trang đang là thông tin mẫu.</p>
+  <p class="draft">Bản nháp: tên, ngày giờ, địa điểm, số tài khoản trên trang đang là thông tin mẫu.</p>
 </footer>
 
 <nav id="nav" aria-label="Mục lục thiệp"><a href="#thiep">Thiệp</a><a href="#su-kien">Sự kiện</a><a href="#album">Album</a><a href="#xac-nhan">Xác nhận</a><a href="#qua">Mừng cưới</a></nav>
@@ -475,12 +475,11 @@ const F={
   weekday:MI.wd,
   mainTime:main.time,
   lunarText:MI.lu,
-  venue:{name:main.place,addr:main.addr},
-  otherLink:""
+  venue:{name:main.place,addr:main.addr}
 };
 const get=p=>p.split(".").reduce((o,k)=>o&&o[k],{...W,...F});
 $$("[data-f]").forEach(el=>{const v=get(el.dataset.f);if(v!=null)el.textContent=v});
-const ol=document.querySelector('[data-f="otherLink"]');ol.innerHTML=SIDE==="trai"?'<a href="../nha-gai/">Xem thiệp nhà gái</a> ·':'<a href="../nha-trai/">Xem thiệp nhà trai</a> ·';
+
 
 /* Events */
 $("#events").innerHTML=S.events.map(e=>{const I=info(e.date);return `<article class="ev rv${e.main?" main":""}"><span class="hy">囍</span><h3>${esc(e.name)}</h3><p class="tm">${esc(e.time)}</p><p class="dt">${esc(I.wd)}, ${I.dmy}</p><p class="lu">${esc(I.lu)}</p><p class="pl">${esc(e.place)}</p><p class="ad">${esc(e.addr)}</p><a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.place+", "+e.addr)}" target="_blank" rel="noopener">Xem bản đồ</a></article>`}).join("");
@@ -509,9 +508,9 @@ const z=t=>{const x=new Date(t);return x.getUTCFullYear()+pad(x.getUTCMonth()+1)
 $("#gcal").href="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent("Đám cưới "+F.pair)+"&dates="+z(target)+"/"+z(target+3*3600e3)+"&location="+encodeURIComponent(main.place+", "+main.addr)+"&details="+encodeURIComponent("Thiệp cưới "+F.pair);
 
 /* Album + lightbox */
-$("#grid").innerHTML=W.photos.map((p,i)=>`<button type="button" data-i="${i}" class="rv" aria-label="Xem ảnh ${i+1}"><img src="../img/${esc(p)}_s.jpg" alt="Ảnh cưới ${i+1}" loading="lazy"></button>`).join("");
+$("#grid").innerHTML=W.photos.map((p,i)=>`<button type="button" data-i="${i}" class="rv" aria-label="Xem ảnh ${i+1}"><img src="img/${esc(p)}_s.jpg" alt="Ảnh cưới ${i+1}" loading="lazy"></button>`).join("");
 const lb=$("#lb"),lbT=$("#lbT");
-lbT.innerHTML=W.photos.map((p,i)=>`<figure><img src="../img/${esc(p)}.jpg" alt="Ảnh cưới ${i+1}" loading="lazy"></figure>`).join("");
+lbT.innerHTML=W.photos.map((p,i)=>`<figure><img src="img/${esc(p)}.jpg" alt="Ảnh cưới ${i+1}" loading="lazy"></figure>`).join("");
 let cur=0;
 const go=i=>{cur=(i+W.photos.length)%W.photos.length;lbT.children[cur].scrollIntoView({behavior:"smooth",inline:"center",block:"nearest"});$("#lbC").textContent=`${cur+1} / ${W.photos.length}`};
 const openLb=i=>{lb.classList.add("on");lb.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";cur=i;lbT.children[i].scrollIntoView({inline:"center",block:"nearest"});$("#lbC").textContent=`${i+1} / ${W.photos.length}`;$("#lbX").focus()};

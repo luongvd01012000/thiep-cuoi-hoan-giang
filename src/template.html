@@ -457,11 +457,10 @@ const W={
   b:{short:"Giang",cover:"Phạm Giang",full:"Phạm Thị Giang",father:"Phạm Xuân Đạt",mother:"Tạ Thị Dòng"},
   weddingDate:"2026-12-20",
   wedding:{name:"Lễ thành hôn",date:"2026-12-20",time:"10:00",place:"Tư gia nhà trai"},
-  extra:[{name:"Lễ vu quy",date:"2026-12-20",time:"07:00",place:"Tư gia nhà gái"}],
   sides:{
-    trai:{label:"Nhà trai",host:"g",other:"b",
+    trai:{label:"Nhà trai",host:"g",other:"b",extra:[],
       home:{name:"Bữa cơm thân mật nhà trai",date:"2026-12-20",time:"10:30",place:"Tư gia nhà trai",addr:"Số 1 Giải Phóng, phường Nhị Chiểu, thành phố Hải Phòng",map:"https://maps.app.goo.gl/Z2ABF95pm47r7tte7"}},
-    gai:{label:"Nhà gái",host:"b",other:"g",
+    gai:{label:"Nhà gái",host:"b",other:"g",extra:[{name:"Lễ vu quy",date:"2026-12-20",time:"07:00",place:"Tư gia nhà gái"}],
       home:{name:"Bữa cơm thân mật nhà gái",date:"2026-12-19",time:"16:00",place:"Tư gia nhà gái",addr:"Xóm 4, thôn Vị Dương Đông, xã Bắc Thái Ninh, tỉnh Hưng Yên",map:"https://maps.app.goo.gl/xijncWXexHHyHBkH8"}}
   },
   schedule:[["07:00","Lễ vu quy tại nhà gái"],["08:00","Đón dâu"],["10:00","Lễ thành hôn tại nhà trai"],["10:30","Nghi thức & khai tiệc"],["12:00","Kết thúc tiệc"]],
@@ -512,7 +511,7 @@ try{const q=new URLSearchParams(location.search),gn=(q.get("khach")||q.get("to")
 
 
 /* Events */
-$("#events").innerHTML=W.extra.map(e=>{const I=info(e.date);return `<article class="ev rv"><span class="hy">囍</span><h3>${esc(e.name)}</h3><p class="tm">${esc(e.time)}</p><p class="dt">${esc(I.wd)}, ${I.dmy}</p><p class="lu">${esc(I.lu)}</p><p class="pl">${esc(e.place)}</p></article>`}).join("");
+$("#events").innerHTML=S.extra.map(e=>{const I=info(e.date);return `<article class="ev rv"><span class="hy">囍</span><h3>${esc(e.name)}</h3><p class="tm">${esc(e.time)}</p><p class="dt">${esc(I.wd)}, ${I.dmy}</p><p class="lu">${esc(I.lu)}</p><p class="pl">${esc(e.place)}</p></article>`}).join("");
 $("#mapBtn").href=S.home.map;
 
 /* Schedule */
